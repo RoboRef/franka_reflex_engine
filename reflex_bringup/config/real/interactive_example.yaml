@@ -57,7 +57,7 @@ reflex_multimode_controller:
       - franka_stop_controller              # 1. Stop reflex
       - franka_zero_g_controller            # 2. Zero-G reflex
       - franka_super_zero_g_controller      # 3. Super Zero-G reflex
-      - franka_admittance_controller        # 4. Admittance reflex: q_dot_d = alpha * tau_ext
+      - franka_admittance_controller        # 4. Admittance reflex: q_dot_d = -alpha * tau_ext
       - franka_joint_retract_controller     # 5. Joint Retraction reflex
       - franka_cartesian_retract_controller # 6. Cartesian Retraction reflex
 
@@ -114,7 +114,7 @@ reflex_multimode_controller:
       # Switch reflex_for_collision to any of the 5 task-abandoning reflexes:
       #   franka_zero_g_controller            (Zero-G)
       #   franka_super_zero_g_controller      (Super Zero-G)
-      #   franka_admittance_controller        (Admittance: q_dot_d = alpha * tau_ext)
+      #   franka_admittance_controller        (Admittance: q_dot_d = -alpha * tau_ext)
       #   franka_joint_retract_controller     (Joint Retraction)
       #   franka_cartesian_retract_controller (Cartesian Retraction)
       #   franka_stop_controller              (Stop)

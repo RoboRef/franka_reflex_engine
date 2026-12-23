@@ -28,10 +28,10 @@ void Controller::computeTauImpl(
     }
   }
 
-  // Control law: q_dot_d(t) = alpha * tau_ext(t)
+  // Control law: q_dot_d(t) = -alpha * tau_ext(t)
   // Integrating with dt = 0.001 (1kHz loop rate):
-  // Note on libfranka conventions: tau_ext_hat_filtered is external torque applied on the robot.
-  // In libfranka / multipanda compliance, subtracting yields in direction of the force:
+  // In libfranka, tau_ext_hat_filtered is the torque that the robot applies to the environment. So
+  // subtracting it yields in the direction of the push. The simulation has the same sign on Jazzy:
   // q_d += (-p.alpha * tau_ext_active) * dt
   const double dt = 0.001;
   q_d_ -= p.alpha * tau_ext_active * dt;

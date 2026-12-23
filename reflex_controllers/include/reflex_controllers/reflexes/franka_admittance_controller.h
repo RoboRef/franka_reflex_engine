@@ -12,7 +12,7 @@ struct FrankaAdmittanceControllerPose {
 };
 
 struct FrankaAdmittanceControllerParams {
-  double alpha{0.05};  // rate scaling: qd_d = alpha * tau_ext
+  double alpha{0.05};  // rate scaling: qd_d = -alpha * tau_ext
   double deadband{1.0}; // Nm deadband on tau_ext to ignore sensor noise
 };
 

@@ -1,5 +1,6 @@
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, ExecuteProcess, IncludeLaunchDescription
+from launch.actions import (DeclareLaunchArgument, ExecuteProcess, IncludeLaunchDescription,
+                            SetEnvironmentVariable)
 from launch.launch_description_sources import FrontendLaunchDescriptionSource
 from launch.conditions import IfCondition
 from launch.substitutions import Command, FindExecutable, LaunchConfiguration
@@ -58,7 +59,7 @@ def generate_launch_description():
     xml_file = os.path.join(get_package_share_directory('franka_description'), 'mujoco', 'franka', scene_file)
     mjros_config_file = config_file
     franka_bringup_path = get_package_share_directory('reflex_bringup')
-    ns = ''     # this must match the namespace argument under mujoco_ros2_control in the plugin's parameter yaml file. 
+    ns = ''     # this must match the namespace argument of mujoco_ros_control in the plugin's parameter yaml file. 
                 # See the ros2_control_plugins_example_with_ns.yaml file for more details.
 
     # Robot state publisher setup
@@ -114,6 +115,10 @@ def generate_launch_description():
             description='Initial joint positions of the robot. Must be enclosed in quotes, and in pure number.'
                         'Defaults to the "communication_test" pose.'),
 
+        # This package simulates a Panda, also in the docker image of the FR3. The motion generators
+        # choose the joint limits with this variable.
+        SetEnvironmentVariable('FRANKA_ROBOT_TYPE', 'panda'),
+
         # Mujoco ros2 server launch
         IncludeLaunchDescription(
             FrontendLaunchDescriptionSource(franka_bringup_path + '/launch/sim/launch_mujoco_ros_server.launch'),
@@ -135,19 +140,22 @@ def generate_launch_description():
         Node( # RVIZ dependency
             package='controller_manager',
             executable='spawner',
-            arguments=['joint_state_broadcaster', '-c', concatenate_ns(ns, 'controller_manager', True)],
+            arguments=['joint_state_broadcaster', '-c', concatenate_ns(ns, 'controller_manager', True),
+                       '--param-file', mjros_config_file],
             output='screen',
         ),
         Node(
             package='controller_manager',
             executable='spawner',
-            arguments=['franka_robot_state_broadcaster', '-c', concatenate_ns(ns, 'controller_manager', True)],
+            arguments=['franka_robot_state_broadcaster', '-c', concatenate_ns(ns, 'controller_manager', True),
+                       '--param-file', mjros_config_file],
             output='screen',
         ),
         Node(
             package='controller_manager',
             executable='spawner',
-            arguments=['franka_robot_model_broadcaster', '-c', concatenate_ns(ns, 'controller_manager', True)],
+            arguments=['franka_robot_model_broadcaster', '-c', concatenate_ns(ns, 'controller_manager', True),
+                       '--param-file', mjros_config_file],
             output='screen',
         ),
         Node(package='rviz2',
@@ -159,7 +167,8 @@ def generate_launch_description():
         Node(
             package='controller_manager',
             executable='spawner',
-            arguments=['reflex_multimode_controller', '-c', concatenate_ns(ns, 'controller_manager', True)],
+            arguments=['reflex_multimode_controller', '-c', concatenate_ns(ns, 'controller_manager', True),
+                       '--param-file', mjros_config_file],
             output='screen',
         ),
         Node(

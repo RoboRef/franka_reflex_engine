@@ -84,7 +84,7 @@ def generate_launch_description():
         Node(
             package='controller_manager',
             executable='ros2_control_node',
-            parameters=[{'robot_description': robot_description}, config_file],
+            parameters=[config_file],  # gets the URDF from the robot_state_publisher
             output='screen',
             prefix=['stdbuf -o L'],
             on_exit=Shutdown(),
@@ -102,20 +102,20 @@ def generate_launch_description():
         Node(
             package='controller_manager',
             executable='spawner',
-            arguments=['joint_state_broadcaster'],
+            arguments=['joint_state_broadcaster', '--param-file', config_file],
             output='screen',
         ),
         Node(
             package='controller_manager',
             executable='spawner',
-            arguments=['franka_robot_state_broadcaster'],
+            arguments=['franka_robot_state_broadcaster', '--param-file', config_file],
             output='screen',
             condition=UnlessCondition(use_fake_hw),
         ),
         Node(
             package='controller_manager',
             executable='spawner',
-            arguments=['franka_robot_model_broadcaster'],
+            arguments=['franka_robot_model_broadcaster', '--param-file', config_file],
             output='screen',
             condition=UnlessCondition(use_fake_hw),
         ),
@@ -127,7 +127,7 @@ def generate_launch_description():
         Node(
             package='controller_manager',
             executable='spawner',
-            arguments=['reflex_multimode_controller'],
+            arguments=['reflex_multimode_controller', '--param-file', config_file],
             output='screen',
             condition=UnlessCondition(use_fake_hw),
         ),

@@ -157,19 +157,22 @@ def generate_launch_description():
         Node(
             package='controller_manager',
             executable='spawner',
-            arguments=['joint_state_broadcaster', '-c', concatenate_ns(ns, 'controller_manager', True)],
+            arguments=['joint_state_broadcaster', '-c', concatenate_ns(ns, 'controller_manager', True),
+                       '--param-file', config_file],
             output='screen',
         ),
         Node(
             package='controller_manager',
             executable='spawner',
-            arguments=['franka_robot_state_broadcaster', '-c', concatenate_ns(ns, 'controller_manager', True)],
+            arguments=['franka_robot_state_broadcaster', '-c', concatenate_ns(ns, 'controller_manager', True),
+                       '--param-file', config_file],
             output='screen',
         ),
         Node(
             package='controller_manager',
             executable='spawner',
-            arguments=['franka_robot_model_broadcaster', '-c', concatenate_ns(ns, 'controller_manager', True)],
+            arguments=['franka_robot_model_broadcaster', '-c', concatenate_ns(ns, 'controller_manager', True),
+                       '--param-file', config_file],
             output='screen',
         ),
         Node(
@@ -182,7 +185,8 @@ def generate_launch_description():
         Node(
             package='controller_manager',
             executable='spawner',
-            arguments=['reflex_multimode_controller', '-c', concatenate_ns(ns, 'controller_manager', True)],
+            arguments=['reflex_multimode_controller', '-c', concatenate_ns(ns, 'controller_manager', True),
+                       '--param-file', config_file],
             output='screen',
         ),
 
