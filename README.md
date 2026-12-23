@@ -1,6 +1,6 @@
 # franka_reflex_engine
 
-[![ROS 2](https://img.shields.io/badge/ROS2-22314E?logo=ros&logoColor=white)](https://www.ros.org/) [![MuJoCo](https://img.shields.io/badge/Simulation-MuJoCo-2ECC71)](https://mujoco.org/) [![Humble](https://img.shields.io/badge/Humble-3498DB?logo=ros&logoColor=white)](https://docs.ros.org/en/humble/) [![Franka Panda](https://img.shields.io/badge/Robot-Franka%20Panda-E74C3C)](https://franka.de/) [![Powered by](https://img.shields.io/badge/powered%20by-multipanda__ros2-8E44AD)](https://github.com/tenfoldpaper/multipanda_ros2) 
+[![ROS 2](https://img.shields.io/badge/ROS2-22314E?logo=ros&logoColor=white)](https://www.ros.org/) [![Humble](https://img.shields.io/badge/Humble-3498DB?logo=ros&logoColor=white)](https://docs.ros.org/en/humble/) [![MuJoCo](https://img.shields.io/badge/Simulation-MuJoCo-2ECC71)](https://mujoco.org/)  [![Franka Panda](https://img.shields.io/badge/Robot-Franka%20Panda-E74C3C)](https://franka.de/) [![Powered by](https://img.shields.io/badge/powered%20by-multipanda__ros2-8E44AD)](https://github.com/tenfoldpaper/multipanda_ros2) 
 
 ROS 2 packages that add **safe robot reflex behaviours** to Franka Panda manipulators, built on top of the multimodal controller framework from [multipanda_ros2](https://github.com/tenfoldpaper/multipanda_ros2), as detailed in:
 > **J. Škerlj, and S. Haddadin**, *"Sub-Millisecond Reflexes for Continuous Physical Human-Robot Interaction"*, **[Paper Link](https://arxiv.org/abs/2610.21913)**
@@ -193,7 +193,7 @@ If franka_reflex_engine helps your work, please cite our work:
 - [x] ~~**Demo examples:**~~
   - [x] ~~Interactive and Figure 8 motion~~
 - [ ] **Documentation - How to integrate custom controllers**
-- [ ] **FR3 and ROS 2 Jazzy support**
+- [x] **FR3 and ROS 2 Jazzy support**
 - [ ] **Integration of task relaxing and task preserving reflexes:**
   - Motion / Force Adaptation
   - Impedance Reaction
@@ -202,4 +202,3 @@ If franka_reflex_engine helps your work, please cite our work:
   - Preserving End-Effector Orientation
 - [ ] **Contact detection, isolation, and identification:**
   - Extension beyond simple threshold values (momentum observers, model-based isolation)
-- [ ] **Extension to dual/multi-arm setups**
